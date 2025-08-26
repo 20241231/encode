@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom URI 인코더 / 디코더</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #111;
+      color: #0f0;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      background: #000;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 10px;
+      font-size: 14px;
+    }
+    button {
+      margin: 5px 0;
+      padding: 10px;
+      background: #222;
+      color: #0f0;
+      border: 1px solid #0f0;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0f0;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔐 Custom URI 인코더 / 디코더</h1>
+
+  <h3>입력</h3>
+  <textarea id="input"></textarea>
+
+  <div>
+    <button onclick="encodeText()">인코딩</button>
+    <button onclick="decodeText()">디코딩</button>
+  </div>
+
+  <h3>결과</h3>
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    // 전체 소문자 퍼센트 인코딩
+    function encodeText() {
+      const input = document.getElementById("input").value;
+      let result = "";
+      for (let i = 0; i < input.length; i++) {
+        result += "%" + input.charCodeAt(i).toString(16).padStart(2, "0");
+      }
+      document.getElementById("output").value = result;
+    }
+
+    // 디코딩
+    function decodeText() {
+      const input = document.getElementById("input").value;
+      try {
+        let result = decodeURIComponent(input);
+        document.getElementById("output").value = result;
+      } catch (e) {
+        document.getElementById("output").value = "❌ 디코딩 실패: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
